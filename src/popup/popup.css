@@ -1,0 +1,235 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 324px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pop-root {
+  --bg: #ffffff;
+  --bg-sub: #f7f7f7;
+  --fg: rgba(0, 0, 0, 0.9);
+  --fg-strong: #000000;
+  --fg-muted: rgba(0, 0, 0, 0.6);
+  --fg-faint: rgba(0, 0, 0, 0.44);
+  --border: #ebebeb;
+  --accent: #00c29a;
+  --accent-fg: #008065;
+  --accent-soft: #e6f9f4;
+  --btn-bg: #1a1a1a;
+  --btn-fg: #ffffff;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.pop-root[data-theme='dark'] {
+  --bg: #141414;
+  --bg-sub: #1f1f22;
+  --fg: rgba(255, 255, 255, 0.9);
+  --fg-strong: #ffffff;
+  --fg-muted: rgba(255, 255, 255, 0.66);
+  --fg-faint: rgba(255, 255, 255, 0.44);
+  --border: #28282c;
+  --accent: #4cf0ce;
+  --accent-fg: #4cf0ce;
+  --accent-soft: rgba(76, 240, 206, 0.12);
+  --btn-bg: #ffffff;
+  --btn-fg: #141414;
+}
+
+.pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pop-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pop-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-strong);
+  line-height: 1.3;
+}
+
+.pop-sub {
+  font-size: 11px;
+  color: var(--fg-faint);
+}
+
+.pop-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pop-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.pop-action-btn.is-mint {
+  background: var(--accent-soft);
+  color: var(--accent-fg);
+  border: 1px solid var(--accent);
+}
+
+.pop-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pop-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+
+.pop-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--bg-sub);
+}
+
+.pop-seg-btn {
+  height: 26px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.pop-seg-btn.is-active {
+  background: var(--bg);
+  color: var(--fg-strong);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.pop-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-sub);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.pop-input:focus {
+  border-color: var(--accent);
+}
+
+.pop-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+
+.pop-switch {
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--border);
+  position: relative;
+  transition: background 150ms ease;
+  flex: none;
+}
+
+.pop-switch.is-on {
+  background: var(--accent);
+}
+
+.pop-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 150ms ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.pop-switch.is-on::after {
+  transform: translateX(14px);
+}
+
+.pop-foot {
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--fg-faint);
+  text-align: center;
+}
+
+/* Mascot avatar in popup */
+.cv-brand-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.cv-brand-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.cv-mascot-eyes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cv-mascot-eyes .cv-eye-normal {
+  fill: #44d6ff;
+}
+.cv-mascot-eyes .cv-eye-happy {
+  opacity: 0;
+}

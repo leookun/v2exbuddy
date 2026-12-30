@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Workbuddy for V2EX",
+  "version": "1.0.0",
+  "description": "以极简 AI 对话工作台风格重构 V2EX 阅读体验：左侧帖子列表、多轮对话流详情、图片折叠预览与一键专注模式。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.v2ex.com/*",
+    "https://v2ex.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Workbuddy",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "toggle-boss-key": {
+      "suggested_key": {
+        "default": "Alt+B",
+        "mac": "Alt+B"
+      },
+      "description": "一键切换专注工作视图（Alt+B）"
+    },
+    "toggle-disguise": {
+      "suggested_key": {
+        "default": "Alt+V",
+        "mac": "Alt+V"
+      },
+      "description": "开启或暂停 Workbuddy 视图（无损切换原版 V2EX）"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.v2ex.com/*", "https://v2ex.com/*"],
+      "js": ["early-cloak.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.v2ex.com/*", "https://v2ex.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
