@@ -1,5 +1,8 @@
 # Workbuddy for V2EX
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/ppgbgdmacfenjceeedcoolebkbifpgmh?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white&color=00c29a)](https://chromewebstore.google.com/detail/workbuddy-for-v2ex/ppgbgdmacfenjceeedcoolebkbifpgmh)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > **免责声明 / 仅供娱乐**：本项目仅为前端创意实验与个人阅读界面重构玩具，**仅供学习与娱乐**，与 V2EX 官方无任何关联。请合理安排工作与休息，请勿用于任何违反所在地法规或公司规定的用途。
 
 把 [V2EX](https://www.v2ex.com/) 变成一个极简 AI Agent 对话工作台的 Chrome / Edge / Arc 浏览器插件（Manifest V3）：左边是帖子会话列表，顶栏是极简标题与发帖人信息，右边对话流是主楼与盖楼回复。
@@ -33,14 +36,18 @@
 
 ## 安装方式
 
-### 方式一：下载 Release 预编译包（最简单）
+### 方式一：Chrome Web Store 一键安装（推荐）
+
+直接前往 [Chrome Web Store — Workbuddy for V2EX](https://chromewebstore.google.com/detail/workbuddy-for-v2ex/ppgbgdmacfenjceeedcoolebkbifpgmh) 点击「添加至 Chrome」即可自动安装与更新（同样支持 Edge / Arc / Brave）。
+
+### 方式二：下载 Release 预编译包
 
 1. 前往 [Releases](https://github.com/leookun/v2exbuddy/releases) 下载 `workbuddy-v2ex-v1.0.0.zip` 并解压。
 2. 打开 Chrome / Edge / Arc 的 `chrome://extensions/`，开启右上角 **开发者模式**。
 3. 点击 **加载已解压的扩展程序**，选择解压后的文件夹。
 4. 访问 `https://www.v2ex.com/` 即可生效。
 
-### 方式二：本地从源码构建
+### 方式三：本地从源码构建
 
 ```bash
 git clone https://github.com/leookun/v2exbuddy.git
